@@ -14,9 +14,11 @@ import type { PageMetadata } from '../../types/navigation'
 import { buttonStyles } from '../common/buttonStyles'
 
 interface TopbarProps {
+  isSidebarOpen: boolean
   metadata: PageMetadata
-  user: AppUser | null
+  onMenuClick: () => void
   onLogout: () => void
+  user: AppUser | null
 }
 
 function getInitials(user: AppUser | null) {
@@ -55,7 +57,13 @@ function formatNotificationTime(value: string) {
   })
 }
 
-function Topbar({ metadata, user, onLogout }: TopbarProps) {
+function Topbar({
+  isSidebarOpen,
+  metadata,
+  onMenuClick,
+  user,
+  onLogout,
+}: TopbarProps) {
   const navigate = useNavigate()
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false)
   const [notifications, setNotifications] = useState<NotificationDto[]>([])
@@ -213,27 +221,52 @@ function Topbar({ metadata, user, onLogout }: TopbarProps) {
   }
 
   return (
-    <header className="border-b border-amber-200/10 px-5 py-3.5 backdrop-blur-xl sm:px-8 lg:px-10">
+    <header className="border-b border-amber-200/10 px-4 py-3.5 backdrop-blur-xl sm:px-6 md:px-8 lg:px-10">
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-        <div className="min-w-0">
+        <div className="flex min-w-0 items-start gap-3">
+          <button
+            type="button"
+            onClick={onMenuClick}
+            className="relative mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-amber-200/20 bg-black/30 text-amber-100 transition hover:border-amber-200/40 hover:bg-amber-100/10 lg:hidden"
+            aria-label="Otvori navigaciju"
+            aria-expanded={isSidebarOpen}
+          >
+            <span
+              className={`absolute h-0.5 w-5 rounded-full bg-current transition duration-300 ${
+                isSidebarOpen ? 'translate-y-0 rotate-45' : '-translate-y-1.5'
+              }`}
+            />
+            <span
+              className={`absolute h-0.5 w-5 rounded-full bg-current transition duration-300 ${
+                isSidebarOpen ? 'opacity-0' : 'opacity-100'
+              }`}
+            />
+            <span
+              className={`absolute h-0.5 w-5 rounded-full bg-current transition duration-300 ${
+                isSidebarOpen ? 'translate-y-0 -rotate-45' : 'translate-y-1.5'
+              }`}
+            />
+          </button>
+          <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-200/70">
             Classic Cuts
           </p>
-          <h1 className="mt-2 text-2xl font-semibold text-stone-50">
+          <h1 className="mt-2 break-words text-xl font-semibold text-stone-50 sm:text-2xl">
             {metadata.title}
           </h1>
           <p className="mt-1 max-w-3xl text-sm leading-6 text-stone-400">
             {metadata.subtitle}
           </p>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
           <div ref={notificationRootRef} className="relative">
             <button
               ref={bellButtonRef}
               type="button"
               onClick={() => setIsNotificationsOpen((isOpen) => !isOpen)}
-              className="relative grid h-10 w-10 place-items-center rounded-2xl border border-amber-200/15 bg-black/25 text-amber-100 transition hover:border-amber-200/30 hover:bg-amber-100/10"
+              className="relative grid h-11 w-11 place-items-center rounded-2xl border border-amber-200/15 bg-black/25 text-amber-100 transition hover:border-amber-200/30 hover:bg-amber-100/10"
               aria-label="Obavijesti"
               title="Obavijesti"
             >
@@ -262,7 +295,7 @@ function Topbar({ metadata, user, onLogout }: TopbarProps) {
               createPortal(
                 <div
                   ref={dropdownPanelRef}
-                  className="fixed z-[99999] max-h-[400px] rounded-2xl border border-amber-200/15 bg-[#071411]/98 p-3 shadow-[0_18px_70px_rgba(0,0,0,0.62)] backdrop-blur-xl"
+                  className="fixed z-[99999] max-h-[min(400px,calc(100vh-5rem))] overflow-hidden rounded-2xl border border-amber-200/15 bg-[#071411]/98 p-3 shadow-[0_18px_70px_rgba(0,0,0,0.62)] backdrop-blur-xl"
                   style={{
                     top: dropdownPosition.top,
                     right: dropdownPosition.right,
@@ -373,12 +406,12 @@ function Topbar({ metadata, user, onLogout }: TopbarProps) {
                 document.body,
               )}
           </div>
-          <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-300/15 bg-emerald-950/30 px-3 py-2">
+          <div className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-emerald-300/15 bg-emerald-950/30 px-3 py-2">
             <span className="grid h-9 w-9 place-items-center rounded-full border border-amber-200/35 bg-amber-100/15 text-xs font-black text-amber-100">
               {getInitials(user)}
             </span>
-            <span>
-              <span className="block text-sm font-semibold text-stone-50">
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold text-stone-50">
                 {user ? `${user.firstName} ${user.lastName}` : 'Korisnik'}
               </span>
             </span>

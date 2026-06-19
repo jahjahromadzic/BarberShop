@@ -166,18 +166,18 @@ function EmployeeInventoryPage() {
       />
 
       <SectionCard>
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <AppCard variant="subtle">
             <h2 className="text-2xl font-black text-stone-50">
               Prijavi stanje artikla
             </h2>
-            <form onSubmit={handleSubmit} className="mt-5 grid gap-4">
+            <form onSubmit={handleSubmit} className="mt-5 grid min-w-0 gap-4">
               <label className="grid gap-2 text-sm font-semibold text-stone-300">
                 Naziv artikla
                 <input
                   value={form.name}
                   onChange={(event) => updateForm('name', event.target.value)}
-                  className="w-full rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                  className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                   placeholder="Npr. vosak za kosu"
                 />
               </label>
@@ -192,7 +192,7 @@ function EmployeeInventoryPage() {
                     onChange={(event) =>
                       updateForm('quantity', event.target.value)
                     }
-                    className="w-full appearance-none rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                    className="min-h-11 w-full min-w-0 appearance-none rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                   />
                 </label>
                 <label className="grid min-w-0 gap-2 text-sm font-semibold text-stone-300">
@@ -204,7 +204,7 @@ function EmployeeInventoryPage() {
                     onChange={(event) =>
                       updateForm('minimumQuantity', event.target.value)
                     }
-                    className="w-full rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                    className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                   />
                 </label>
               </div>
@@ -215,7 +215,7 @@ function EmployeeInventoryPage() {
                   <input
                     value={form.unit}
                     onChange={(event) => updateForm('unit', event.target.value)}
-                    className="w-full rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                    className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                   />
                 </label>
                 <label className="grid min-w-0 gap-2 text-sm font-semibold text-stone-300">
@@ -225,7 +225,7 @@ function EmployeeInventoryPage() {
                     onChange={(event) =>
                       updateForm('status', event.target.value)
                     }
-                    className="w-full rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                    className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                   >
                     <option value="OK">Dovoljno</option>
                     <option value="LOW_STOCK">Pri kraju</option>
@@ -240,7 +240,7 @@ function EmployeeInventoryPage() {
                   rows={3}
                   value={form.note}
                   onChange={(event) => updateForm('note', event.target.value)}
-                  className="w-full resize-none rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                  className="w-full min-w-0 resize-none rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                   placeholder="Kratka napomena za vlasnika."
                 />
               </label>

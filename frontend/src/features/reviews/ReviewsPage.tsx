@@ -190,7 +190,7 @@ function ReviewsPage() {
         </div>
       </SectionCard>
 
-      <section className="grid gap-6 xl:grid-cols-[360px_minmax(0,1fr)]">
+      <section className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
         <SectionCard>
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-200/70">
             Čeka recenziju
@@ -204,7 +204,7 @@ function ReviewsPage() {
                   key={review.appointmentId}
                   type="button"
                   onClick={() => setSelectedAppointmentId(review.appointmentId)}
-                  className={`rounded-2xl border p-4 text-left transition ${
+                  className={`min-h-11 w-full rounded-2xl border p-4 text-left transition ${
                     selectedAppointmentId === review.appointmentId
                       ? 'border-amber-200/40 bg-amber-100/10'
                       : 'border-amber-200/10 bg-black/25 hover:border-amber-200/25'
@@ -247,7 +247,7 @@ function ReviewsPage() {
                     key={rating}
                     type="button"
                     onClick={() => setSelectedRating(rating)}
-                    className={`rounded-2xl border px-4 py-2 text-sm font-semibold transition ${
+                    className={`min-h-11 rounded-2xl border px-4 py-2 text-sm font-semibold transition ${
                       selectedRating === rating
                         ? 'border-amber-200/45 bg-amber-100/10 text-amber-100'
                         : 'border-amber-200/10 bg-black/25 text-stone-300 hover:border-amber-200/25'
@@ -265,7 +265,7 @@ function ReviewsPage() {
                   onChange={(event) => setComment(event.target.value)}
                   placeholder="Podijelite svoje iskustvo..."
                   rows={5}
-                  className="resize-none rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none placeholder:text-stone-500 focus:border-amber-200/35"
+                  className="w-full min-w-0 resize-none rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none placeholder:text-stone-500 focus:border-amber-200/35"
                 />
               </label>
 

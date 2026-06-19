@@ -155,7 +155,7 @@ function AppointmentsContent() {
       {appointments.map((appointment) => (
         <article
           key={appointment.appointmentId}
-          className="grid gap-4 rounded-2xl border border-amber-200/10 bg-black/25 p-4 lg:grid-cols-[150px_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-center"
+          className="grid min-w-0 gap-4 rounded-2xl border border-amber-200/10 bg-black/25 p-4 lg:grid-cols-[minmax(120px,150px)_minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-center"
         >
           <div>
             <span className="block font-semibold text-amber-100">
@@ -244,7 +244,7 @@ function InventoryContent() {
       {items.map((item) => (
         <article
           key={item.itemId}
-          className="grid gap-4 rounded-2xl border border-amber-200/10 bg-black/25 p-4 lg:grid-cols-[minmax(0,1fr)_170px_170px_auto] lg:items-center"
+          className="grid min-w-0 gap-4 rounded-2xl border border-amber-200/10 bg-black/25 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,170px)_minmax(0,170px)_auto] lg:items-center"
         >
           <div className="min-w-0">
             <h3 className="truncate text-lg font-black text-stone-50">

@@ -430,7 +430,7 @@ function OwnerServicesPage() {
         </p>
       )}
 
-      <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
+      <section className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
         <SectionCard>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -577,7 +577,7 @@ function OwnerServicesPage() {
         </SectionCard>
       </section>
 
-      <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
+      <section className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,380px)]">
         <SectionCard>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -606,7 +606,7 @@ function OwnerServicesPage() {
             <div className="mt-5 grid gap-4">
               {services.map((service) => (
                 <AppCard key={service.serviceId} variant="interactive">
-                  <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.8fr)_minmax(240px,auto)] xl:items-center">
+                  <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,0.8fr)_minmax(0,auto)] xl:items-center">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="truncate text-xl font-black text-stone-50">

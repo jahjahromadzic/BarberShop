@@ -91,7 +91,7 @@ function DateCalendar({ selectedDate, onSelect }: DateCalendarProps) {
   const gridDays = getMonthGridDays(displayMonth)
 
   return (
-    <section className="min-w-0 rounded-[24px] border border-amber-200/10 bg-white/[0.035] p-4 backdrop-blur">
+    <section className="min-w-0 rounded-2xl border border-amber-200/10 bg-white/[0.035] p-4 backdrop-blur">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-200/70">
@@ -107,7 +107,7 @@ function DateCalendar({ selectedDate, onSelect }: DateCalendarProps) {
             type="button"
             disabled={!canGoPrevious}
             onClick={() => setDisplayMonth(previousMonth)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-200/15 bg-black/25 text-base font-black text-amber-100 transition hover:border-amber-200/30 hover:bg-amber-100/10 disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-amber-200/15 bg-black/25 text-base font-black text-amber-100 transition hover:border-amber-200/30 hover:bg-amber-100/10 disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
             aria-label="Prethodni mjesec"
           >
             ‹
@@ -121,7 +121,7 @@ function DateCalendar({ selectedDate, onSelect }: DateCalendarProps) {
             type="button"
             disabled={!canGoNext}
             onClick={() => setDisplayMonth(nextMonth)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-amber-200/15 bg-black/25 text-base font-black text-amber-100 transition hover:border-amber-200/30 hover:bg-amber-100/10 disabled:cursor-not-allowed disabled:opacity-35"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-amber-200/15 bg-black/25 text-base font-black text-amber-100 transition hover:border-amber-200/30 hover:bg-amber-100/10 disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10"
             aria-label="Sljedeći mjesec"
           >
             ›
@@ -153,7 +153,7 @@ function DateCalendar({ selectedDate, onSelect }: DateCalendarProps) {
               type="button"
               disabled={isDisabled}
               onClick={() => onSelect(formatDateOption(date))}
-              className={`flex h-8 items-center justify-center rounded-xl border text-xs font-bold transition-all duration-200 sm:h-9 ${
+              className={`flex h-10 items-center justify-center rounded-xl border text-xs font-bold transition-all duration-200 sm:h-11 ${
                 isSelected
                   ? 'border-amber-200/55 bg-amber-100/15 text-amber-50 shadow-[0_0_18px_rgba(214,181,108,0.10)]'
                   : isDisabled

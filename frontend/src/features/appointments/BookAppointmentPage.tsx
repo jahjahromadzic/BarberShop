@@ -364,33 +364,33 @@ function BookAppointmentPage() {
 
   return (
     <div className="grid min-w-0 gap-6">
-      <section className="min-w-0 rounded-[32px] border border-amber-200/15 bg-black/25 p-6 shadow-[0_0_45px_rgba(0,0,0,0.28)] backdrop-blur-xl lg:p-8">
+      <section className="min-w-0 rounded-2xl border border-amber-200/15 bg-black/25 p-4 shadow-[0_0_45px_rgba(0,0,0,0.28)] backdrop-blur-xl sm:p-6 lg:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.32em] text-amber-200/75">
           Rezervacija
         </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight text-stone-50 sm:text-5xl">
+        <h1 className="mt-4 max-w-3xl break-words text-3xl font-black leading-tight text-stone-50 sm:text-4xl lg:text-5xl">
           Zakažite termin u nekoliko koraka
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-8 text-stone-300">
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-stone-300 sm:mt-5 sm:text-base sm:leading-8">
           Odaberite uslugu, frizera i slobodan termin. Usluge se sada učitavaju
           iz backend kataloga salona.
         </p>
       </section>
 
       {isLoadingServices && (
-        <section className="rounded-[28px] border border-amber-200/10 bg-white/[0.035] p-5 text-sm text-stone-300 backdrop-blur">
+        <section className="min-w-0 rounded-2xl border border-amber-200/10 bg-white/[0.035] p-4 text-sm text-stone-300 backdrop-blur sm:p-5">
           Učitavanje usluga...
         </section>
       )}
 
       {servicesError && (
-        <section className="rounded-[28px] border border-red-300/20 bg-red-400/10 p-5 text-sm font-semibold text-red-100">
+        <section className="min-w-0 rounded-2xl border border-red-300/20 bg-red-400/10 p-4 text-sm font-semibold text-red-100 sm:p-5">
           {servicesError}
         </section>
       )}
 
       {!isLoadingServices && !servicesError && services.length === 0 && (
-        <section className="rounded-[28px] border border-amber-200/10 bg-white/[0.035] p-5 text-sm text-stone-300 backdrop-blur">
+        <section className="min-w-0 rounded-2xl border border-amber-200/10 bg-white/[0.035] p-4 text-sm text-stone-300 backdrop-blur sm:p-5">
           Trenutno nema dostupnih usluga.
         </section>
       )}
@@ -404,13 +404,13 @@ function BookAppointmentPage() {
       )}
 
       {isLoadingBarbers && (
-        <section className="rounded-[28px] border border-amber-200/10 bg-white/[0.035] p-5 text-sm text-stone-300 backdrop-blur">
+        <section className="min-w-0 rounded-2xl border border-amber-200/10 bg-white/[0.035] p-4 text-sm text-stone-300 backdrop-blur sm:p-5">
           Učitavanje frizera...
         </section>
       )}
 
       {barbersError && (
-        <section className="rounded-[28px] border border-red-300/20 bg-red-400/10 p-5 text-sm font-semibold text-red-100">
+        <section className="min-w-0 rounded-2xl border border-red-300/20 bg-red-400/10 p-4 text-sm font-semibold text-red-100 sm:p-5">
           {barbersError}
         </section>
       )}
@@ -428,13 +428,13 @@ function BookAppointmentPage() {
       />
 
       {isLoadingSlots && (
-        <section className="rounded-[28px] border border-amber-200/10 bg-white/[0.035] p-5 text-sm text-stone-300 backdrop-blur">
+        <section className="min-w-0 rounded-2xl border border-amber-200/10 bg-white/[0.035] p-4 text-sm text-stone-300 backdrop-blur sm:p-5">
           Učitavanje slobodnih termina...
         </section>
       )}
 
       {slotsError && (
-        <section className="rounded-[28px] border border-red-300/20 bg-red-400/10 p-5 text-sm font-semibold text-red-100">
+        <section className="min-w-0 rounded-2xl border border-red-300/20 bg-red-400/10 p-4 text-sm font-semibold text-red-100 sm:p-5">
           {slotsError}
         </section>
       )}

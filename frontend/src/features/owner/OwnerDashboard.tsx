@@ -194,7 +194,7 @@ function OwnerDashboard() {
             />
           </section>
 
-          <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+          <section className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
             <SectionCard>
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-200/70">
                 Današnji termini

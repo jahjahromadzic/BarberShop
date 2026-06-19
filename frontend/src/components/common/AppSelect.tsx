@@ -70,7 +70,7 @@ function AppSelect<T extends string = string>({
   }
 
   return (
-    <div ref={rootRef} className="relative grid gap-2 text-sm font-semibold text-stone-300">
+    <div ref={rootRef} className="relative grid min-w-0 gap-2 text-sm font-semibold text-stone-300">
       {label && <span>{label}</span>}
       <button
         type="button"
@@ -79,7 +79,7 @@ function AppSelect<T extends string = string>({
         disabled={disabled}
         onClick={() => setIsOpen((current) => !current)}
         onKeyDown={handleKeyDown}
-        className={`flex w-full items-center justify-between gap-3 rounded-2xl border bg-black/25 px-4 py-3 text-left text-stone-100 outline-none transition disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`flex min-h-11 w-full min-w-0 items-center justify-between gap-3 rounded-2xl border bg-black/25 px-4 py-3 text-left text-stone-100 outline-none transition disabled:cursor-not-allowed disabled:opacity-50 ${
           error
             ? 'border-red-300/35'
             : isOpen
@@ -87,7 +87,7 @@ function AppSelect<T extends string = string>({
               : 'border-amber-200/10 hover:border-amber-200/30'
         }`}
       >
-        <span>{selectedOption?.label ?? placeholder}</span>
+        <span className="min-w-0 truncate">{selectedOption?.label ?? placeholder}</span>
         <span className={`text-amber-100 transition ${isOpen ? 'rotate-180' : ''}`}>
           ˅
         </span>
@@ -112,7 +112,7 @@ function AppSelect<T extends string = string>({
                   onChange(option.value)
                   setIsOpen(false)
                 }}
-                className={`w-full rounded-xl px-3 py-2.5 text-left text-sm transition ${
+                className={`min-h-11 w-full rounded-xl px-3 py-2.5 text-left text-sm transition ${
                   isSelected
                     ? 'bg-amber-100/12 text-amber-100'
                     : 'text-stone-300 hover:bg-amber-100/8 hover:text-amber-100'

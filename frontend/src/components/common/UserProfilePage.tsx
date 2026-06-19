@@ -189,7 +189,7 @@ function UserProfilePage({
           <p className="text-sm text-stone-300">Učitavanje profila...</p>
         </SectionCard>
       ) : (
-        <section className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
+        <section className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
           <SectionCard>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
@@ -205,7 +205,7 @@ function UserProfilePage({
               )}
             </div>
 
-            <form onSubmit={handleProfileSubmit} className="mt-6 grid gap-4">
+            <form onSubmit={handleProfileSubmit} className="mt-6 grid min-w-0 gap-4">
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="grid gap-2 text-sm font-semibold text-stone-300">
                   Ime
@@ -214,7 +214,7 @@ function UserProfilePage({
                     onChange={(event) =>
                       handleProfileChange('firstName', event.target.value)
                     }
-                    className="rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                    className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                   />
                 </label>
 
@@ -225,7 +225,7 @@ function UserProfilePage({
                     onChange={(event) =>
                       handleProfileChange('lastName', event.target.value)
                     }
-                    className="rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                    className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                   />
                 </label>
 
@@ -234,7 +234,7 @@ function UserProfilePage({
                   <input
                     value={user?.email ?? ''}
                     disabled
-                    className="rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-300 outline-none disabled:cursor-not-allowed disabled:opacity-80"
+                    className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-300 outline-none disabled:cursor-not-allowed disabled:opacity-80"
                   />
                 </label>
 
@@ -246,7 +246,7 @@ function UserProfilePage({
                       handleProfileChange('phoneNumber', event.target.value)
                     }
                     placeholder="Unesite broj telefona"
-                    className="rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                    className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                   />
                 </label>
               </div>
@@ -284,7 +284,7 @@ function UserProfilePage({
               Unesite trenutnu lozinku i novu lozinku za svoj račun.
             </p>
 
-            <form onSubmit={handlePasswordSubmit} className="mt-6 grid gap-4">
+            <form onSubmit={handlePasswordSubmit} className="mt-6 grid min-w-0 gap-4">
               <label className="grid gap-2 text-sm font-semibold text-stone-300">
                 Trenutna lozinka
                 <input
@@ -293,7 +293,7 @@ function UserProfilePage({
                   onChange={(event) =>
                     handlePasswordChange('currentPassword', event.target.value)
                   }
-                  className="rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                  className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                 />
               </label>
 
@@ -305,7 +305,7 @@ function UserProfilePage({
                   onChange={(event) =>
                     handlePasswordChange('newPassword', event.target.value)
                   }
-                  className="rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                  className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                 />
               </label>
 
@@ -317,7 +317,7 @@ function UserProfilePage({
                   onChange={(event) =>
                     handlePasswordChange('confirmPassword', event.target.value)
                   }
-                  className="rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
+                  className="min-h-11 w-full min-w-0 rounded-2xl border border-amber-200/10 bg-black/25 px-4 py-3 text-stone-100 outline-none transition focus:border-amber-200/35"
                 />
               </label>
 

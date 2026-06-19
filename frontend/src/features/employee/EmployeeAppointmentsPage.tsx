@@ -64,7 +64,7 @@ interface AppointmentCardProps {
 function AppointmentCard({ appointment, children }: AppointmentCardProps) {
   return (
     <AppCard className="min-h-[132px]" variant="interactive">
-      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.25fr)_220px_minmax(240px,auto)] lg:items-center">
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,220px)_minmax(0,auto)] lg:items-center">
         <div className="min-w-0">
           <h3 className="truncate text-xl font-black text-stone-50">
             {appointment.clientName || 'Klijent'}
@@ -77,7 +77,7 @@ function AppointmentCard({ appointment, children }: AppointmentCardProps) {
           </p>
         </div>
 
-        <div className="flex w-[220px] items-center justify-center justify-self-center rounded-full border border-amber-200/10 bg-white/[0.035] px-4 py-2.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
+        <div className="flex w-full max-w-[220px] items-center justify-center rounded-full border border-amber-200/10 bg-white/[0.035] px-4 py-2.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] lg:justify-self-center">
           <span className="text-sm font-black text-stone-100">
             {formatDate(appointment.date)}
           </span>
@@ -92,7 +92,7 @@ function AppointmentCard({ appointment, children }: AppointmentCardProps) {
             label={translateStatus(appointment.status)}
             tone={getStatusTone(appointment.status)}
           />
-          <div className="flex min-h-[42px] flex-wrap gap-2 lg:justify-end">
+          <div className="flex min-h-[42px] w-full flex-col gap-2 sm:flex-row sm:flex-wrap lg:justify-end">
             {children}
           </div>
         </div>

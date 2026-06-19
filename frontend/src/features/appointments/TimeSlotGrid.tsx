@@ -8,11 +8,11 @@ interface TimeSlotGridProps {
 
 function TimeSlotGrid({ slots, selectedTime, onSelect }: TimeSlotGridProps) {
   return (
-    <section className="min-w-0 rounded-[28px] border border-amber-200/10 bg-white/[0.035] p-5 backdrop-blur">
+    <section className="min-w-0 rounded-2xl border border-amber-200/10 bg-white/[0.035] p-4 backdrop-blur sm:p-5">
       <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-200/70">
         Korak 4
       </p>
-      <h2 className="mt-3 text-2xl font-black text-stone-50">
+      <h2 className="mt-3 text-xl font-black text-stone-50 sm:text-2xl">
         Odaberite termin
       </h2>
 
@@ -22,7 +22,7 @@ function TimeSlotGrid({ slots, selectedTime, onSelect }: TimeSlotGridProps) {
         </div>
       )}
 
-      <div className="mt-5 grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+      <div className="mt-5 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
         {slots.map((slot) => {
           const isBusy = slot.status === 'busy'
           const isSelected = selectedTime === slot.value
@@ -33,7 +33,7 @@ function TimeSlotGrid({ slots, selectedTime, onSelect }: TimeSlotGridProps) {
               type="button"
               disabled={isBusy}
               onClick={() => onSelect(slot.value)}
-              className={`rounded-2xl border px-4 py-3 text-sm font-bold transition-all duration-300 ${
+              className={`min-h-11 rounded-2xl border px-4 py-3 text-sm font-bold transition-all duration-300 ${
                 isBusy
                   ? 'cursor-not-allowed border-stone-700 bg-stone-900/60 text-stone-600'
                   : isSelected

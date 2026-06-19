@@ -3,22 +3,29 @@ import type { NavigationGroup } from '../../types/navigation'
 
 interface AppSidebarProps {
   navigationGroups: NavigationGroup[]
+  isOpen: boolean
+  onClose: () => void
   workspaceLabel: string
 }
 
-function AppSidebar({ navigationGroups, workspaceLabel }: AppSidebarProps) {
-  return (
-    <aside className="flex w-full flex-col border-b border-amber-200/10 bg-black/35 p-5 backdrop-blur-xl lg:fixed lg:left-0 lg:top-0 lg:z-20 lg:h-screen lg:w-[280px] lg:border-b-0 lg:border-r">
+function AppSidebar({
+  navigationGroups,
+  isOpen,
+  onClose,
+  workspaceLabel,
+}: AppSidebarProps) {
+  const sidebarContent = (
+    <>
       <div className="shrink-0">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl border border-amber-200/25 bg-amber-100/10 text-lg font-black text-amber-100 shadow-[0_0_30px_rgba(245,213,145,0.12)]">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-amber-200/25 bg-amber-100/10 text-lg font-black text-amber-100 shadow-[0_0_30px_rgba(245,213,145,0.12)]">
             CC
           </span>
-          <span>
-            <span className="block text-lg font-semibold tracking-wide text-stone-50">
+          <span className="min-w-0">
+            <span className="block truncate text-lg font-semibold tracking-wide text-stone-50">
               Classic Cuts
             </span>
-            <span className="block text-xs uppercase tracking-[0.28em] text-amber-200/70">
+            <span className="block truncate text-xs uppercase tracking-[0.28em] text-amber-200/70">
               {workspaceLabel}
             </span>
           </span>
@@ -36,8 +43,9 @@ function AppSidebar({ navigationGroups, workspaceLabel }: AppSidebarProps) {
                 <NavLink
                   key={item.path}
                   to={item.path}
+                  onClick={onClose}
                   className={({ isActive }) =>
-                    `rounded-2xl border px-4 py-2.5 text-sm font-medium transition-all duration-300 ${
+                    `block min-h-11 rounded-2xl border px-4 py-2.5 text-sm font-medium transition-all duration-300 ${
                       isActive
                         ? 'border-amber-200/35 bg-amber-100/10 text-amber-100 shadow-[0_0_28px_rgba(245,213,145,0.08)]'
                         : 'border-transparent text-stone-300 hover:border-amber-200/25 hover:bg-amber-100/10 hover:text-amber-100'
@@ -55,7 +63,31 @@ function AppSidebar({ navigationGroups, workspaceLabel }: AppSidebarProps) {
       <div className="mt-5 shrink-0 border-t border-amber-200/10 pt-5 text-xs leading-5 text-stone-500">
         Classic Cuts aplikacija
       </div>
-    </aside>
+    </>
+  )
+
+  return (
+    <>
+      <aside className="fixed left-0 top-0 z-20 hidden h-screen w-[280px] flex-col border-r border-amber-200/10 bg-black/35 p-5 backdrop-blur-xl lg:flex xl:w-[280px]">
+        {sidebarContent}
+      </aside>
+
+      <div
+        className={`fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+          isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        onClick={onClose}
+      >
+        <aside
+          className={`flex h-full w-[min(86vw,340px)] flex-col overflow-y-auto border-r border-amber-200/10 bg-[#07110d] p-5 shadow-[20px_0_60px_rgba(0,0,0,0.45)] transition-transform duration-300 ${
+            isOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+          onClick={(event) => event.stopPropagation()}
+        >
+          {sidebarContent}
+        </aside>
+      </div>
+    </>
   )
 }
 

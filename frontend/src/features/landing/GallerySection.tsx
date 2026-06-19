@@ -12,21 +12,21 @@ const galleryItems = [
 
 function GallerySection() {
   return (
-    <section id="gallery" className="border-t border-amber-200/10 py-16">
-      <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-14 xl:px-20">
+    <section id="gallery" className="border-t border-amber-200/10 py-14 sm:py-16">
+      <div className="mx-auto max-w-[1500px] px-4 sm:px-8 lg:px-14 xl:px-20">
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-200/70">
           Galerija
         </p>
 
-        <h2 className="mt-4 max-w-4xl text-4xl font-black leading-tight text-stone-50 sm:text-5xl">
+        <h2 className="mt-4 max-w-4xl break-words text-3xl font-black leading-tight text-stone-50 sm:text-4xl lg:text-5xl">
           Pogledajte atmosferu i stil našeg salona.
         </h2>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
+        <div className="mt-8 grid min-w-0 gap-4 md:mt-10 md:grid-cols-2">
           {galleryItems.map((item) => (
             <article
               key={item.title}
-              className="group relative h-[300px] overflow-hidden rounded-[28px] border border-amber-200/10 bg-white/[0.03] shadow-[0_0_35px_rgba(0,0,0,0.25)] sm:h-[320px]"
+              className="group relative h-[220px] min-w-0 overflow-hidden rounded-2xl border border-amber-200/10 bg-white/[0.03] shadow-[0_0_35px_rgba(0,0,0,0.25)] sm:h-[300px] md:h-[320px]"
             >
               <img
                 src={item.image}

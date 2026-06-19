@@ -95,11 +95,11 @@ function ClientDashboard() {
         subtitle="Upravljajte terminima i rezervacijama na jednom mjestu."
       />
 
-      <section className="rounded-[32px] border border-amber-200/15 bg-black/30 p-6 shadow-[0_0_45px_rgba(0,0,0,0.26)] backdrop-blur-xl lg:p-8">
-        <h1 className="max-w-3xl text-4xl font-black leading-tight text-stone-50">
+      <section className="min-w-0 rounded-2xl border border-amber-200/15 bg-black/30 p-4 shadow-[0_0_45px_rgba(0,0,0,0.26)] backdrop-blur-xl sm:p-6 lg:p-8">
+        <h1 className="max-w-3xl break-words text-3xl font-black leading-tight text-stone-50 sm:text-4xl">
           Dobrodošli nazad
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-8 text-stone-300">
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-stone-300 sm:text-base sm:leading-8">
           Zakažite novi termin i pratite svoje rezervacije u Classic Cuts
           aplikaciji.
         </p>
@@ -186,7 +186,7 @@ function ClientDashboard() {
 
             <div className="mt-6">
               {dashboard?.popularServices?.length ? (
-                <div className="grid gap-4 md:grid-cols-3">
+                <div className="grid min-w-0 gap-4 md:grid-cols-3">
                   {dashboard.popularServices.slice(0, 3).map((service) => (
                     <PopularServiceCard
                       key={service.serviceId}

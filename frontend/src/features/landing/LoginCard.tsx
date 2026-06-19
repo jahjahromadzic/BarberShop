@@ -220,18 +220,18 @@ function LoginCard({ mode, highlighted = false }: LoginCardProps) {
   return (
     <section
       id="login-card"
-      className={`rounded-2xl border border-amber-200/20 bg-stone-950/75 p-6 backdrop-blur-xl transition-all duration-500 ${
+      className={`w-full min-w-0 rounded-2xl border border-amber-200/20 bg-stone-950/75 p-4 backdrop-blur-xl transition-all duration-500 sm:p-6 ${
         highlighted
           ? 'ring-2 ring-amber-200 shadow-[0_0_45px_rgba(245,213,145,0.35)]'
           : 'shadow-[0_0_55px_rgba(245,213,145,0.14)]'
       }`}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div>
+      <div className="flex flex-col gap-3 min-[380px]:flex-row min-[380px]:items-start min-[380px]:justify-between">
+        <div className="min-w-0">
           <p className="text-xs uppercase tracking-[0.24em] text-amber-200/70">
             Pristup aplikaciji
           </p>
-          <h2 className="mt-2 text-2xl font-semibold text-stone-50">
+          <h2 className="mt-2 text-xl font-semibold text-stone-50 sm:text-2xl">
             {title}
           </h2>
         </div>
@@ -252,7 +252,7 @@ function LoginCard({ mode, highlighted = false }: LoginCardProps) {
                 handleRegisterChange('fullName', event.target.value)
               }
               placeholder="Unesite ime i prezime"
-              className="rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
+              className="min-h-11 w-full min-w-0 rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
             />
             {registerErrors.fullName && (
               <span className="text-xs font-medium text-red-300">
@@ -283,7 +283,7 @@ function LoginCard({ mode, highlighted = false }: LoginCardProps) {
               }
             }}
             placeholder="ime@email.com"
-            className="rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
+            className="min-h-11 w-full min-w-0 rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
           />
           {(isLogin
             ? loginErrors.email
@@ -310,7 +310,7 @@ function LoginCard({ mode, highlighted = false }: LoginCardProps) {
                 handleRegisterChange('phone', event.target.value)
               }
               placeholder="+387 61 123 456"
-              className="rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
+              className="min-h-11 w-full min-w-0 rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
             />
             {registerErrors.phone && (
               <span className="text-xs font-medium text-red-300">
@@ -332,7 +332,7 @@ function LoginCard({ mode, highlighted = false }: LoginCardProps) {
                   : handleRegisterChange('password', event.target.value)
               }
               placeholder="********"
-              className="rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
+              className="min-h-11 w-full min-w-0 rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
             />
             {(isLogin ? loginErrors.password : registerErrors.password) && (
               <span className="text-xs font-medium text-red-300">
@@ -352,7 +352,7 @@ function LoginCard({ mode, highlighted = false }: LoginCardProps) {
                 handleRegisterChange('confirmPassword', event.target.value)
               }
               placeholder="********"
-              className="rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
+              className="min-h-11 w-full min-w-0 rounded-2xl border border-stone-700 bg-black/35 px-4 py-3 text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200/60 focus:ring-2 focus:ring-amber-200/10"
             />
             {registerErrors.confirmPassword && (
               <span className="text-xs font-medium text-red-300">
@@ -369,7 +369,7 @@ function LoginCard({ mode, highlighted = false }: LoginCardProps) {
               setCardMode('forgot-password')
               clearMessages()
             }}
-            className="justify-self-start text-sm font-medium text-amber-100 transition hover:text-[#d6b56c]"
+            className="min-h-11 justify-self-start text-sm font-medium text-amber-100 transition hover:text-[#d6b56c]"
           >
             Zaboravljena lozinka?
           </button>
@@ -382,7 +382,7 @@ function LoginCard({ mode, highlighted = false }: LoginCardProps) {
               setCardMode('login')
               clearMessages()
             }}
-            className="justify-self-start text-sm font-medium text-amber-100 transition hover:text-[#d6b56c]"
+            className="min-h-11 justify-self-start text-sm font-medium text-amber-100 transition hover:text-[#d6b56c]"
           >
             Nazad na prijavu
           </button>
@@ -403,7 +403,7 @@ function LoginCard({ mode, highlighted = false }: LoginCardProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-2xl bg-amber-200 px-5 py-3 text-sm font-bold uppercase tracking-[0.18em] text-emerald-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d6b56c] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:bg-amber-200"
+          className="min-h-11 rounded-2xl bg-amber-200 px-5 py-3 text-sm font-bold uppercase tracking-[0.12em] text-emerald-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#d6b56c] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:bg-amber-200 sm:tracking-[0.18em]"
         >
           {isSubmitting ? 'Molimo sačekajte...' : submitLabel}
         </button>

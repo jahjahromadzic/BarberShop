@@ -41,16 +41,16 @@ function AboutSection() {
   return (
     <section
       id="about"
-      className="border-t border-amber-200/10 bg-transparent pt-12 pb-16 sm:pb-20"
+      className="border-t border-amber-200/10 bg-transparent pb-14 pt-10 sm:pb-20 sm:pt-12"
     >
-      <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-14 xl:px-20">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_390px]">
-          <div>
+      <div className="mx-auto max-w-[1500px] px-4 sm:px-8 lg:px-14 xl:px-20">
+        <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_390px]">
+          <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-200/70">
               O nama
             </p>
 
-            <h2 className="mt-3 max-w-4xl text-3xl font-black leading-tight text-stone-50 sm:text-4xl">
+            <h2 className="mt-3 max-w-4xl break-words text-2xl font-black leading-tight text-stone-50 sm:text-3xl lg:text-4xl">
               Classic Cuts je mjesto gdje stil postaje iskustvo.
             </h2>
 
@@ -61,7 +61,7 @@ function AboutSection() {
             </p>
           </div>
 
-          <aside className="rounded-[32px] border border-amber-200/10 bg-white/[0.03] p-5 shadow-[0_0_35px_rgba(0,0,0,0.24)] backdrop-blur">
+          <aside className="min-w-0 rounded-2xl border border-amber-200/10 bg-white/[0.03] p-5 shadow-[0_0_35px_rgba(0,0,0,0.24)] backdrop-blur">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-200/70">
               Naš cilj
             </p>

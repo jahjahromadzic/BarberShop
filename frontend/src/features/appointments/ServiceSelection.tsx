@@ -12,11 +12,11 @@ function ServiceSelection({
   onSelect,
 }: ServiceSelectionProps) {
   return (
-    <section className="min-w-0 rounded-[28px] border border-amber-200/10 bg-white/[0.035] p-5 backdrop-blur">
+    <section className="min-w-0 rounded-2xl border border-amber-200/10 bg-white/[0.035] p-4 backdrop-blur sm:p-5">
       <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-200/70">
         Korak 1
       </p>
-      <h2 className="mt-3 text-2xl font-black text-stone-50">
+      <h2 className="mt-3 text-xl font-black text-stone-50 sm:text-2xl">
         Odaberite uslugu
       </h2>
 
@@ -29,7 +29,7 @@ function ServiceSelection({
               key={service.id}
               type="button"
               onClick={() => onSelect(service.id)}
-              className={`flex min-h-[190px] flex-col rounded-2xl border p-4 text-left transition-all duration-300 ${
+              className={`flex min-h-[170px] w-full min-w-0 flex-col rounded-2xl border p-4 text-left transition-all duration-300 sm:min-h-[190px] ${
                 isSelected
                   ? 'border-amber-200/50 bg-amber-100/10 text-stone-50 shadow-[0_0_30px_rgba(245,213,145,0.10)]'
                   : 'border-amber-200/10 bg-black/25 text-stone-300 hover:border-amber-200/30 hover:bg-black/35'

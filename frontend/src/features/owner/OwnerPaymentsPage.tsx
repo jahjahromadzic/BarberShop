@@ -81,7 +81,7 @@ function getPaymentTone(paymentStatus?: string | null) {
 
 function PaymentCard({ payment }: { payment: OwnerPaymentListItemDto }) {
   return (
-    <article className="grid gap-4 rounded-2xl border border-amber-200/10 bg-black/25 p-4 transition hover:border-amber-200/25 hover:bg-black/35 xl:grid-cols-[140px_minmax(0,1.2fr)_minmax(0,1fr)_150px_auto] xl:items-center">
+    <article className="grid min-w-0 gap-4 rounded-2xl border border-amber-200/10 bg-black/25 p-4 transition hover:border-amber-200/25 hover:bg-black/35 xl:grid-cols-[minmax(110px,140px)_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,150px)_auto] xl:items-center">
       <div>
         <p className="font-semibold text-amber-100">{formatTime(payment.time)}</p>
         <p className="mt-1 text-xs text-stone-500">{formatDate(payment.date)}</p>
@@ -209,7 +209,7 @@ export default function OwnerPaymentsPage() {
                 key={filter.value}
                 type="button"
                 onClick={() => setActiveFilter(filter.value)}
-                className={`rounded-2xl border px-4 py-2.5 text-sm font-semibold transition ${
+                className={`min-h-11 rounded-2xl border px-4 py-2.5 text-sm font-semibold transition ${
                   activeFilter === filter.value
                     ? 'border-amber-200/40 bg-amber-100/10 text-amber-100'
                     : 'border-amber-200/10 bg-black/25 text-stone-300 hover:border-amber-200/25 hover:text-amber-100'

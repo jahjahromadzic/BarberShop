@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   clearAuthSession,
@@ -17,6 +17,7 @@ function MainFrame() {
   const navigate = useNavigate()
   const location = useLocation()
   const { user, primaryRole } = useAuthUser()
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const hasToken = Boolean(getStoredAccessToken())
   const { navigationGroups, workspaceLabel } = getNavigationForRole(primaryRole)
 
@@ -25,6 +26,14 @@ function MainFrame() {
       navigate('/', { replace: true })
     }
   }, [hasToken, navigate])
+
+  useEffect(() => {
+    document.body.style.overflow = isSidebarOpen ? 'hidden' : ''
+
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isSidebarOpen])
 
   if (!hasToken) {
     return null
@@ -52,6 +61,8 @@ function MainFrame() {
       <div className="min-h-screen min-w-0 lg:pl-[280px]">
         <AppSidebar
           navigationGroups={navigationGroups}
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
           workspaceLabel={workspaceLabel}
         />
 
@@ -63,9 +74,11 @@ function MainFrame() {
             <Topbar
               metadata={metadata}
               user={user}
+              isSidebarOpen={isSidebarOpen}
+              onMenuClick={() => setIsSidebarOpen((isOpen) => !isOpen)}
               onLogout={handleLogout}
             />
-            <div className="min-w-0 flex-1 px-5 py-7 sm:px-8 lg:px-10">
+            <div className="min-w-0 flex-1 px-4 py-5 sm:px-6 md:px-8 lg:px-10 lg:py-7 2xl:mx-auto 2xl:w-full 2xl:max-w-[1680px]">
               <Outlet />
             </div>
           </div>
